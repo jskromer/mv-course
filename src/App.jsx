@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import CoalToHeatPump from "./CoalToHeatPump.jsx";
 
 /* ───── Palette (warm cream, matching CFdesigns family) ───── */
 const C = {
@@ -19,6 +20,7 @@ const ROUTES = {
   "#/options": "options",
   "#/glossary": "glossary",
   "#/history": "history",
+  "#/eeca-heatpump": "eeca",
 };
 
 export default function App() {
@@ -43,6 +45,7 @@ export default function App() {
   if (page === "options") return <OptionsTranslation onBack={goHome} />;
   if (page === "glossary") return <Glossary onBack={goHome} />;
   if (page === "history") return <History onBack={goHome} />;
+  if (page === "eeca") return <CoalToHeatPump onBack={goHome} />;
 
   return <Landing onNavigate={navigate} />;
 }
@@ -126,6 +129,30 @@ function Landing({ onNavigate }) {
               <div style={{ fontSize: 13, color: C.textSoft, lineHeight: 1.6 }}>{item.desc}</div>
             </div>
           ))}
+        </div>
+
+        {/* Featured worked example */}
+        <div onClick={() => onNavigate("eeca")} style={{
+          background: "linear-gradient(135deg, #2c2418 0%, #3d3529 100%)",
+          border: `1px solid ${C.border}`, borderRadius: 10, padding: "26px 30px",
+          marginBottom: 48, cursor: "pointer", transition: "border-color 0.2s",
+          display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24,
+        }}
+          onMouseEnter={e => e.currentTarget.style.borderColor = C.copper}
+          onMouseLeave={e => e.currentTarget.style.borderColor = C.border}>
+          <div>
+            <div style={{ fontSize: 10, letterSpacing: 3, color: "#d4a76a", fontWeight: 600, textTransform: "uppercase", marginBottom: 8, fontFamily: "'IBM Plex Mono', monospace" }}>
+              Worked Example · New
+            </div>
+            <div style={{ fontSize: 19, fontWeight: 700, color: "#f5f0e8", marginBottom: 6 }}>
+              M&V Plan: Coal Boiler → Heat Pump (EECA, Wellington)
+            </div>
+            <div style={{ fontSize: 13, color: "#c4b8a8", lineHeight: 1.6, maxWidth: 560 }}>
+              A full fuel-switch M&V plan built in Counterfactual Designs terms — Wellington weather data,
+              a baseline regression, the coal-equivalent counterfactual, sample calculations and charts.
+            </div>
+          </div>
+          <div style={{ fontSize: 24, color: "#d4a76a", flexShrink: 0 }}>→</div>
         </div>
 
         {/* Quick Translation Table */}
